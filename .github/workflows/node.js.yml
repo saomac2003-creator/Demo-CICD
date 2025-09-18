@@ -1,0 +1,24 @@
+name: Node.js CI   # Name of the workflow
+
+on: [push]   # Run when you push code
+
+jobs:
+  build:
+    runs-on: ubuntu-latest   # Use a Linux server from GitHub
+
+    steps:
+      - uses: actions/checkout@v5   # Step 1: Copy repo code to the server
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4   # Step 2: Setup Node.js
+        with:
+          node-version: '20.x'        # Version of Node.js you want
+
+      - name: Install dependencies   # Step 3: Install packages
+        run: npm ci                   # (uses package-lock.json)
+
+      - name: Build project           # Step 4: Build (if you have a build step)
+        run: npm run build --if-present
+
+      - name: Run tests               # Step 5: Run tests
+        run: npm test
